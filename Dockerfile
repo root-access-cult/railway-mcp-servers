@@ -8,14 +8,16 @@ RUN apk add --no-cache nodejs npm
 # Install MCP servers: fetch (Python/pip), memory + sequential-thinking (npm)
 RUN pip install --no-cache-dir mcp-server-fetch && \
     npm install -g \
-    RUN pip install --no-cache-dir \
+    @modelcontextprotocol/server-memory \
+    @modelcontextprotocol/server-sequential-thinking
+
+# Qiskit MCP servers
+RUN pip install --no-cache-dir \
     qiskit-mcp-server \
     qiskit-docs-mcp-server \
     qiskit-ibm-runtime-mcp-server
 
 COPY runtime_guarded.py /opt/runtime_guarded.py
-    @modelcontextprotocol/server-memory \
-    @modelcontextprotocol/server-sequential-thinking
 
 # Create data directory for memory server persistence
 RUN mkdir -p /data/memory && chmod 777 /data/memory
