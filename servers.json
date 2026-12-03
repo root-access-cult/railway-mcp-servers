@@ -16,6 +16,23 @@
       "command": "mcp-server-sequential-thinking",
       "args": [],
       "env": {}
+    },
+    "qiskit": {
+      "command": "qiskit-mcp-server",
+      "args": [],
+      "env": {}
+    },
+    "qiskit-docs": {
+      "command": "qiskit-docs-mcp-server",
+      "args": [],
+      "env": {}
+    },
+    "qiskit-ibm-runtime": {
+      "command": "python",
+      "args": [
+        "/opt/runtime_guarded.py"
+      ],
+      "env": {}
     }
   }
 }
