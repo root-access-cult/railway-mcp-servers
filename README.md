@@ -24,7 +24,8 @@ This template deploys a gateway that bundles multiple MCP servers behind a singl
 |----------|-------------|---------|
 | `PORT` | HTTP port for the gateway | `8080` |
 | `MCP_TRANSPORT` | Transport protocol (`streamablehttp` or `sse`) | `streamablehttp` |
-| `MCP_CORS_ORIGIN` | CORS allowed origin | `*` |
+| `MCP_PROXY_AUTH_TOKEN` | **Required.** Bearer token every request must send (including `/status`). The gateway refuses to start without it | none |
+| `MCP_ALLOW_ORIGIN` | A single browser origin allowed by CORS. Unset means CORS off (native clients like Continue don't need it) | unset |
 | `MCP_CONFIG_FILE` | Path to custom server config JSON | `/default-servers.json` |
 
 ## Connecting Clients
@@ -73,11 +74,17 @@ https://YOUR_RAILWAY_DOMAIN/servers/memory/mcp
 https://YOUR_RAILWAY_DOMAIN/servers/sequential-thinking/mcp
 ```
 
+### Authentication
+
+Send `Authorization: Bearer <MCP_PROXY_AUTH_TOKEN>` on every request.
+
 ### Status Check
 
 ```
-GET https://YOUR_RAILWAY_DOMAIN/status
+GET https://YOUR_RAILWAY_DOMAIN/status   (Bearer token required)
 ```
+
+There is no Railway healthcheck path because `/status` needs the token.
 
 ## Custom Server Configuration
 
