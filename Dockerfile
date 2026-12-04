@@ -17,7 +17,9 @@ RUN npm install -g \
 
 COPY runtime_guarded.py /opt/runtime_guarded.py
 
-RUN mkdir -p /data/memory && chmod 777 /data/memory
+# Unprivileged user: the entrypoint chowns the (root-owned) volume, then drops to it
+RUN useradd --system --create-home --shell /usr/sbin/nologin mcp \
+    && mkdir -p /data/memory && chown -R mcp:mcp /data
 
 COPY --chmod=755 entrypoint.sh /entrypoint.sh
 COPY servers.json /default-servers.json
